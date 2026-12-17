@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriKids | Aprende jugando</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- MENU PRINCIPAL -->
+    <header>
+        <nav class="menu">
+            <h1 class="logo">NutriKids</h1>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menú">☰</button>
+
+            <div class="enlaces" id="enlaces">
+                <a href="#inicio">Inicio</a>
+                <a href="#aprender">Aprender</a>
+                <a href="#juegos">Juegos</a>
+                <a href="#curiosidades">Curiosidades</a>
+                <a href="#logros">Mis logros</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INICIO -->
+        <section class="inicio" id="inicio">
+            <div class="inicio-contenido">
+                <span class="etiqueta">¡Aprender es divertido!</span>
+                <h2>¡Bienvenido a NutriKids!</h2>
+                <p>
+                    Descubre el maravilloso mundo de la alimentación
+                    saludable mientras juegas y aprendes.
+                </p>
+                <a href="#aprender" class="boton">¡Comenzar!</a>
+            </div>
+        </section>
+
+        <!-- APRENDER -->
+        <section class="seccion" id="aprender">
+            <h2>Conoce los alimentos</h2>
+            <p class="subtitulo">
+                Aprende por qué los alimentos son importantes para tu cuerpo.
+            </p>
+
+            <div class="tarjetas">
+
+                <article class="tarjeta fruta">
+                    <div class="dibujo">🍎</div>
+                    <h3>Frutas</h3>
+                    <p>
+                        Las frutas aportan vitaminas, minerales y fibra.
+                        Ayudan a cuidar nuestro cuerpo.
+                    </p>
+                </article>
+
+                <article class="tarjeta verdura">
+                    <div class="dibujo">🥦</div>
+                    <h3>Verduras</h3>
+                    <p>
+                        Las verduras contienen nutrientes que ayudan
+                        a mantenernos saludables.
+                    </p>
+                </article>
+
+                <article class="tarjeta proteina">
+                    <div class="dibujo">🥚</div>
+                    <h3>Proteínas</h3>
+                    <p>
+                        Alimentos como el huevo, el pescado y los fríjoles
+                        ayudan al crecimiento y mantenimiento del cuerpo.
+                    </p>
+                </article>
+
+                <article class="tarjeta cereal">
+                    <div class="dibujo">🍞</div>
+                    <h3>Cereales</h3>
+                    <p>
+                        El arroz, la avena y el pan aportan energía
+                        para nuestras actividades.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- JUEGOS -->
+        <section class="seccion seccion-juegos" id="juegos">
+            <h2>¡Pon a prueba lo que aprendiste!</h2>
+            <p class="subtitulo">
+                Responde las preguntas y consigue puntos.
+            </p>
+
+            <div class="marcador">
+                <div>
+                    <span class="marcador-icono">⭐</span>
+                    <strong id="puntos">0</strong>
+                    <p>Puntos</p>
+                </div>
+
+                <div>
+                    <span class="marcador-icono">🏆</span>
+                    <strong id="nivel">Principiante</strong>
+                    <p>Tu nivel</p>
+                </div>
+            </div>
+
+            <div class="progreso">
+                <div class="progreso-barra" id="barraProgreso"></div>
+            </div>
+
+            <div class="cuestionario">
+                <label for="dificultad">Selecciona la dificultad:</label>
+
+                <select id="dificultad">
+                    <option value="facil">Fácil</option>
+                    <option value="medio">Medio</option>
+                    <option value="dificil">Difícil</option>
+                </select>
+
+                <h3 id="numeroPregunta">Pregunta 1</h3>
+                <p id="pregunta">Presiona comenzar para jugar.</p>
+
+                <div class="opciones" id="opciones"></div>
+
+                <p id="mensajeRespuesta" aria-live="polite"></p>
+
+                <button class="boton" id="botonComenzar"
+                    onclick="iniciarJuego()">Comenzar juego</button>
+
+                <button class="boton oculto" id="botonSiguiente"
+                    onclick="siguientePregunta()">Siguiente pregunta</button>
+            </div>
+        </section>
+
+        <!-- ARMA TU PLATO -->
+        <section class="seccion plato-seccion" id="plato">
+            <h2>¡Arma tu plato saludable!</h2>
+            <p class="subtitulo">
+                Selecciona alimentos de cada grupo para completar tu plato.
+            </p>
+
+            <div class="plato-contenedor">
+
+                <div class="grupo-plato">
+                    <h3>Frutas y verduras</h3>
+                    <button onclick="elegirAlimento('vegetales')">
+                        Frutas o verduras
+                    </button>
+                    <p id="estadoVegetales">Todavía no elegido</p>
+                </div>
+
+                <div class="grupo-plato">
+                    <h3>Proteínas</h3>
+                    <button onclick="elegirAlimento('proteinas')">
+                        Huevo o fríjoles
+                    </button>
+                    <p id="estadoProteinas">Todavía no elegido</p>
+                </div>
+
+                <div class="grupo-plato">
+                    <h3>Cereales</h3>
+                    <button onclick="elegirAlimento('cereales')">
+                        Arroz o avena
+                    </button>
+                    <p id="estadoCereales">Todavía no elegido</p>
+                </div>
+
+            </div>
+
+            <h3 id="mensajePlato" aria-live="polite">
+                ¡Vamos a completar el plato!
+            </h3>
+
+            <button class="boton boton-secundario"
+                onclick="reiniciarPlato()">Volver a jugar</button>
+        </section>
+
+        <!-- CURIOSIDADES -->
+        <section class="seccion curiosidades" id="curiosidades">
+            <h2>¿Sabías que?</h2>
+            <p class="subtitulo">
+                Descubre datos interesantes sobre los alimentos.
+            </p>
+
+            <div class="dato-caja">
+                <div class="dato-icono" id="emojiDato">🍓</div>
+                <h3 id="tituloDato">Las fresas</h3>
+                <p id="textoDato">
+                    Las fresas contienen vitamina C y fibra.
+                </p>
+
+                <button class="boton" onclick="mostrarDato()">
+                    Descubrir otro dato
+                </button>
+            </div>
+        </section>
+
+        <!-- RETO -->
+        <section class="seccion reto" id="reto">
+            <h2>¡Tu reto saludable!</h2>
+            <p>
+                Cada día puedes aprender un pequeño hábito para cuidar
+                tu cuerpo.
+            </p>
+
+            <div class="reto-caja">
+                <h3 id="textoReto">Toma agua durante el día.</h3>
+                <button class="boton" onclick="nuevoReto()">
+                    Otro reto
+                </button>
+            </div>
+        </section>
+
+        <!-- LOGROS -->
+        <section class="seccion logros" id="logros">
+            <h2>¡Mis logros!</h2>
+            <p class="subtitulo">
+                Gana puntos y desbloquea tus insignias.
+            </p>
+
+            <div class="insignias">
+
+                <div class="insignia bloqueada" id="insignia1">
+                    <span>🌱</span>
+                    <h3>Principiante</h3>
+                    <p>Consigue 10 puntos.</p>
+                    <strong>Bloqueada</strong>
+                </div>
+
+                <div class="insignia bloqueada" id="insignia2">
+                    <span>🥗</span>
+                    <h3>Explorador</h3>
+                    <p>Consigue 50 puntos.</p>
+                    <strong>Bloqueada</strong>
+                </div>
+
+                <div class="insignia bloqueada" id="insignia3">
+                    <span>🏆</span>
+                    <h3>Experto</h3>
+                    <p>Consigue 100 puntos.</p>
+                    <strong>Bloqueada</strong>
+                </div>
+
+            </div>
+
+            <button class="boton boton-reiniciar"
+                onclick="reiniciarTodo()">Reiniciar mi progreso</button>
+        </section>
+
+        <!-- NOSOTROS -->
+        <section class="seccion nosotros" id="nosotros">
+            <h2>Sobre NutriKids</h2>
+            <p>
+                NutriKids es una página educativa creada para que los niños
+                conozcan la importancia de una alimentación variada
+                y aprendan mediante actividades divertidas.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <h2>NutriKids</h2>
+        <p>¡Aprende, juega y descubre el mundo de los alimentos!</p>
+        <p>© 2026 NutriKids</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
